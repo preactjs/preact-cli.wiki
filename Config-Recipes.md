@@ -6,7 +6,7 @@ See [`webpack-helpers`](https://github.com/developit/preact-cli/blob/master/docs
 
 To customize babel config `babel-loader` options have to be changed.
 
-```
+```js
 export default (config, env, helpers) => {
   let { rule } = helpers.getLoadersByName(config, 'babel-loader');
   let babelConfig = rule.options;
@@ -18,7 +18,7 @@ export default (config, env, helpers) => {
 
 ### Disabling source maps (using plugin helpers)
 
-```
+```js
 export default (config, env, helpers) => {
   let { plugin } = helpers.getPluginsByName(config, "UglifyJsPlugin")[0];
   plugin.options.sourceMap = false
@@ -27,7 +27,7 @@ export default (config, env, helpers) => {
 
 ### Conditional changes based on env
 
-```
+```js
 export default (config, env, helpers) => {
   if (env.ssr) {
     ...do sth for prerender...
@@ -45,7 +45,7 @@ export default (config, env, helpers) => {
 
 ### Setting proxy for dev server (using config directly)
 
-```
+```js
 export default config => {
   config.devServer.proxy = [
     {
@@ -60,7 +60,8 @@ export default config => {
 ### Removing plugin, loader or rule
 
 Each wrapper for plugin, loader or rule comes with it's position in array so that it can be easily removed.
-```
+
+```js
 export default (config, env, helpers) => {
   let { index } = helpers.getPluginsByName(config, 'some-plugin')[0]
   config.plugins.splice(index, 1)
