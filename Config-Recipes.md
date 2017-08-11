@@ -8,7 +8,7 @@ To customize babel config `babel-loader` options have to be changed.
 
 ```js
 export default (config, env, helpers) => {
-  let { rule } = helpers.getLoadersByName(config, 'babel-loader');
+  let { rule } = helpers.getLoadersByName(config, 'babel-loader')[0];
   let babelConfig = rule.options;
   
   babelConfig.plugins.push('my-chosen-plugin');
