@@ -7,7 +7,6 @@ You can always rely on the Readme in [NPM](https://www.npmjs.com/package/preact-
 
 We have a plugin for that [preact-cli-sw-precache](https://github.com/prateekbh/preact-cli-sw-precache) and this allows you customize SW as you please.
 
-
 ### How do I change the template to add Google Analytics/Google Fonts ?
 
 You can change the template being used to render your webiste with the `-template` flag.
@@ -45,11 +44,33 @@ Well in our idea this is more of a personal decision. First of all we know that 
 
 ### Is there an eject option ?
 
-At the moment no because we feel like we have the needed flexibility but if you believe there sgould be one please speak up in [this issue](https://github.com/developit/preact-cli/issues/199). 
+At the moment no because we feel like we have the needed flexibility but if you believe there should be one please speak up in [this issue](https://github.com/developit/preact-cli/issues/199). 
 
 ### You mention the preact.config.js but how do I change it ?
 
 Well we have a [Config Recipes](https://github.com/developit/preact-cli/wiki/Config-Recipes) that you can look for some inspiration and if you need more help feel free to reach out.
+
+### How can I extend the preact config to watch other folders?
+
+You can use `preact.config.js` to extend the config for watching other folders structure.
+```javascript
+// preact.config.js
+
+export default function (config, env, helpers) {
+  config.module.loaders[4].include = [
+    path.resolve(__dirname, 'src', 'routes'),
+    path.resolve(__dirname, 'src', 'components'),
+    path.resolve(__dirname, 'src', 'sections')
+  ];
+
+  config.module.loaders[5].exclude = [
+    path.resolve(__dirname, 'src', 'routes'),
+    path.resolve(__dirname, 'src', 'components'),
+    path.resolve(__dirname, 'src', 'sections')
+  ];
+}
+```
+Remember this overwrites the config for the loaders. So, you have to specify the default folders as well.
 
 ### I'm stuck how can I talk to you guys ?
 
