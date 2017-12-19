@@ -23,3 +23,4 @@ To make customizing your configuration easier, preact-cli supports plugins. Plug
 - [**preact-cli-plugin-typescript**](https://github.com/wub/preact-cli-plugin-typescript): Adds TypeScript support to Preact CLI
 - [**preact-cli-sw-precache**](https://github.com/prateekbh/preact-cli-sw-precache): Adds support for custom `sw-precache` configuration.
 - [**preact-cli-plugin-graphql**](https://github.com/robinvdvleuten/preact-cli-plugin-graphql): Adds support for GraphQL which can preprocess any "GraphQL query files" when imported.
+- [**preact-cli-plugin-critical-css**](https://github.com/matthewlynch/preact-cli-plugin-critical-css): Adds critical css to your pre-rendered routes.
