@@ -25,3 +25,4 @@ To make customizing your configuration easier, preact-cli supports plugins. Plug
 - [**preact-cli-plugin-graphql**](https://github.com/robinvdvleuten/preact-cli-plugin-graphql): Adds support for GraphQL which can preprocess any "GraphQL query files" when imported.
 - [**preact-cli-plugin-critical-css**](https://github.com/matthewlynch/preact-cli-plugin-critical-css): Adds critical css to your pre-rendered routes.
 - [**preact-cli-plugin-fast-async**](https://github.com/pluscubed/preact-cli-plugin-fast-async): Fork of plugin-async that uses NoDent
+- [**preact-cli-plugin-atomizer**](https://github.com/VinSpee/preact-cli-plugin-atomizer): Use the Atomic CSS atomizer to generate stylesheets.
