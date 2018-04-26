@@ -19,6 +19,7 @@ To make customizing your configuration easier, preact-cli supports plugins. Plug
 - [**preact-cli-plugin-async**](https://github.com/developit/preact-cli-plugin-async): Optimized async/await support!
 - [**preact-cli-lodash**](https://github.com/SaraVieira/preact-cli-lodash): Optimize builds using `babel-plugin-lodash` & `lodash-webpack-plugin`.
 - [**preact-cli-postcss**](https://github.com/SaraVieira/preact-cli-postcss): Replaces default PostCSS config with your `postcss.config.js`
+- [**preact-cli-decss**](https://github.com/download/preact-cli-decss): Allows loading of Preact components directly from css files using [decss](https://github.com/kossnocorp/decss#readme) by configuring [decss-loader](https://github.com/kossnocorp/decss-loader#readme)
 - [**preact-cli-plugin-flow**](https://github.com/SaraVieira/preact-cli-plugin-flow): Use Flow with the Preact CLI
 - [**preact-cli-plugin-typescript**](https://github.com/wub/preact-cli-plugin-typescript): Adds TypeScript support to Preact CLI
 - [**preact-cli-sw-precache**](https://github.com/prateekbh/preact-cli-sw-precache): Adds support for custom `sw-precache` configuration.
