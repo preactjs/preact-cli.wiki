@@ -48,7 +48,7 @@ export default (config, env, helpers) => {
 ### Setting proxy for dev server (using config directly)
 
 ```js
-export default function (config, env, helpers) {
+export default (config, env, helpers) => {
   config.devServer = {
     quiet: true,
     proxy: [
