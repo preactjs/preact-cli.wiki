@@ -12,7 +12,9 @@ export default (config, env, helpers) => {
   let babelConfig = rule.options;
   
   babelConfig.plugins.push('my-chosen-plugin');
-  babelConfig.env = { ...some settings... }
+  babelConfig.env = { 
+    // ...some settings... 
+  }
 };
 ```
 
@@ -30,15 +32,15 @@ export default (config, env, helpers) => {
 ```js
 export default (config, env, helpers) => {
   if (env.ssr) {
-    ...do sth for prerender...
+    // ...do sth for prerender...
   } else {
-    ...do sth for regular bundles...
+    // ...do sth for regular bundles...
   }
 
   if (env.production) {
-   ...do sth for production...
+    // ...do sth for production...
   } else {
-   ...do sth for watch mode...
+    // ...do sth for watch mode...
   }
 }
 ```
@@ -46,15 +48,18 @@ export default (config, env, helpers) => {
 ### Setting proxy for dev server (using config directly)
 
 ```js
-export default config => {
-  config.devServer.proxy = [
-    {
-      path: '/api/**',
-      target: 'http://api.example.com',
-      ...any other stuff...
-    }
-  ];
-};
+export default function (config, env, helpers) {
+  config.devServer = {
+    quiet: true,
+    proxy: [
+      {
+        path: '/api/**',
+        target: 'http://api.example.com',
+        // ...any other stuff...
+      }
+    ]
+  }
+}
 ```
 
 ### Removing plugin, loader or rule
