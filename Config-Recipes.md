@@ -49,16 +49,13 @@ export default (config, env, helpers) => {
 
 ```js
 export default (config, env, helpers) => {
-  config.devServer = {
-    quiet: true,
-    proxy: [
-      {
-        path: '/api/**',
-        target: 'http://api.example.com',
-        // ...any other stuff...
-      }
-    ]
-  }
+  config.devServer.proxy = [
+    {
+      path: '/api/**',
+      target: 'http://api.example.com',
+      // ...any other stuff...
+    }
+  ];
 }
 ```
 
