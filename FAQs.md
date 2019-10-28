@@ -10,7 +10,7 @@ We have a plugin for that [preact-cli-sw-precache](https://github.com/prateekbh/
 ### How do I change the template to add Google Analytics/Google Fonts ?
 
 You can change the template being used to render your website with the `--template` flag.
-[This](https://github.com/developit/preact-cli/blob/master/src/resources/template.html) is the default one and you can add your missing scripts here.
+[This](https://github.com/preactjs/preact-cli/blob/master/packages/cli/lib/resources/template.html) is the default one and you can add your missing scripts here.
 
 And change your package.json from:
 
