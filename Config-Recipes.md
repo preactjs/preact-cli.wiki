@@ -84,3 +84,20 @@ export default config => {
     config.plugins.push( new CopyWebpackPlugin([{ context: `${__dirname}/src/assets`, from: `*.*` }]) );
 }
 ```
+
+### Absolute Imports
+It is sometimes annoying to write `../../../components/App.js` when you have a nested directory structure. This will help you to import like `components/App.js`.
+
+```js
+import { lstatSync, readdirSync, existsSync } from 'fs';
+
+const isDirectory = source => lstatSync(source).isDirectory();
+const getDirectories = source =>
+    readdirSync(source).map(name => path.join(source, name)).filter(isDirectory);
+
+getDirectories('src/').map((dir) => {
+    config.resolve.alias[dir.replace('src/', '')] = path.resolve(__dirname, dir);
+});
+
+```
+Now you can easily import any subdirectory or `src`. See [#934](https://github.com/preactjs/preact-cli/issues/934)
