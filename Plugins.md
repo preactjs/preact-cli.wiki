@@ -29,5 +29,3 @@ To make customizing your configuration easier, preact-cli supports plugins. Plug
 - [**preact-cli-plugin-atomizer**](https://github.com/VinSpee/preact-cli-plugin-atomizer): Use the Atomic CSS atomizer to generate stylesheets.
 - [**preact-cli-workbox-plugin**](https://github.com/prateekbh/preact-cli-workbox-plugin): Use workbox plugin instead of sw-precache for SW.
 - [**preact-cli-svg-loader**](https://github.com/pmcalmeida/preact-cli-svg-loader): Removes svg extension in file-loader, url-loader and raw-loader and use preact-svg-loader to load svg file as Preact components.
-
-  **Note**: The SVG loader plugin does not work for Preact CLI 3.0 onwards, due to changes of the webpack API.
