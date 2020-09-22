@@ -74,4 +74,4 @@ Remember this overwrites the config for the loaders. So, you have to specify the
 
 ### I'm stuck how can I talk to you guys ?
 
-The preact team is on Slack and you can get an invite [here](https://preact-slack.now.sh/)
+The preact team is on Slack and you can get an invite [here](https://chat.preactjs.com/)
