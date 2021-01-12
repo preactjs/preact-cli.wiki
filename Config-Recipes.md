@@ -102,3 +102,23 @@ getDirectories('src/').map((dir) => {
 
 ```
 Now you can easily import any subdirectory or `src`. See [#934](https://github.com/preactjs/preact-cli/issues/934)
+
+### Use environment variables in your application
+If you'd like to reference and use environment variables in your application, you will need to use `DefinePlugin`. 
+
+
+```js
+import { DefinePlugin } from 'webpack';
+
+export default {
+    webpack(config, env, helpers, options) {
+        config.plugins.push(
+            new DefinePlugin({
+                'process.env.MY_VARIABLE': JSON.stringify('my-value'),
+            }),
+        );
+    }
+}
+```
+
+This will replace every usage of `process.env.MY_VARIABLE` in your code with `'my-value'`. 
