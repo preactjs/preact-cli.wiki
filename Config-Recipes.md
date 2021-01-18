@@ -79,10 +79,18 @@ This means, `/src/assets/robots.txt` will be copied to `/build/robots.txt` (inst
 First: `npm install --save-dev copy-webpack-plugin`
 
 ```js
+import path from 'path'
 import CopyWebpackPlugin from 'copy-webpack-plugin'
 
 export default config => {
-    config.plugins.push( new CopyWebpackPlugin([{ context: `${__dirname}/src/assets`, from: `*.*` }]) );
+    config.plugins.push({
+        patterns: [
+          {
+            from: '*.*',
+            context: path.resolve(__dirname, 'src/assets'),
+          },
+        ],
+      });
 }
 ```
 
