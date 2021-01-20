@@ -74,23 +74,23 @@ export default (config, env, helpers) => {
 ### Merge static assets with the `/build` folder
 
 This config will take all files (not folders) at the root of `/src/assets` and copy them into the build folder (configurable using `--dest`).
-This means, `/src/assets/robots.txt` will be copied to `/build/robots.txt` (instead of `/build/assets/robots.txt`) and thus will be available at `www.example.com/robots.txt`. 
+This means, `/src/assets/robots.txt` will be copied to `/build/robots.txt` and thus will be available at `www.example.com/robots.txt`. 
 
-First: `npm install --save-dev copy-webpack-plugin`
+First: `npm install copy-webpack-plugin@^6.0.0`
 
 ```js
-import path from 'path'
-import CopyWebpackPlugin from 'copy-webpack-plugin'
+import CopyWebpackPlugin from 'copy-webpack-plugin';
+import path from "path";
 
-export default config => {
-    config.plugins.push({
-        patterns: [
-          {
-            from: '*.*',
-            context: path.resolve(__dirname, 'src/assets'),
-          },
-        ],
-      });
+export default (config, env, helpers) => {
+    config.plugins.push(
+        new CopyWebpackPlugin({
+            patterns: [{
+                from: '*',
+                context: path.resolve(__dirname, 'src/assets')
+            }],
+        }),
+    );
 }
 ```
 
