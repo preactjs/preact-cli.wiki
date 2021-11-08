@@ -50,13 +50,16 @@ export default (config, env, helpers) => {
 
 ```js
 export default (config, env, helpers) => {
-  config.devServer.proxy = [
-    {
-      path: '/api/**',
-      target: 'http://api.example.com',
-      // ...any other stuff...
-    }
-  ];
+  // devServer doesn't exist on production builds
+  if (!env.isProd) {
+    config.devServer.proxy = [
+      {
+        path: '/api/**',
+        target: 'http://api.example.com',
+        // ...any other stuff...
+      }
+    ];
+  }
 }
 ```
 
