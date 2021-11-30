@@ -1,6 +1,6 @@
 ## Table of Contents
 
-- [Basic Usage](#basicusage)
+- [Basic Usage](#basic-usage)
 - [API](#api)
   - [webpack](#webpack)
   - [getLoaders](#getloadersconfig)
