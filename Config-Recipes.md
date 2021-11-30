@@ -1,6 +1,6 @@
 ## Some common recipes for use in `preact.config.js`
 
-See [`webpack-helpers`](https://github.com/developit/preact-cli/blob/master/docs/webpack-helpers.md) for reference on helpers argument.
+See [Webpack Config Helpers](https://github.com/preactjs/preact-cli/wiki/Webpack-Config-Helpers) for reference on helpers argument.
 
 ### Customising babel options (using loader helpers)
 
