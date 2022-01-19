@@ -121,14 +121,12 @@ If you'd like to reference and use environment variables in your application, yo
 ```js
 import { DefinePlugin } from 'webpack';
 
-export default {
-    webpack(config, env, helpers, options) {
-        config.plugins.push(
-            new DefinePlugin({
-                'process.env.MY_VARIABLE': JSON.stringify('my-value'),
-            }),
-        );
-    }
+export default (config, env, helpers) => {
+    config.plugins.push(
+        new DefinePlugin({
+            'process.env.MY_VARIABLE': JSON.stringify('my-value'),
+        }),
+    );
 }
 ```
 
