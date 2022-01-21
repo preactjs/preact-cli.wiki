@@ -98,32 +98,21 @@ export default (config, env, helpers) => {
 ```
 
 ### Absolute Imports
-It is sometimes annoying to write `../../../components/App.js` when you have a nested directory structure. This will help you to import like `components/App.js`.
+It can sometimes be undesirable to use relative imports when you have a deeply nested directory structure, e.g., `import ... from '../../../components/App.js';`. To make this easier, you may want to use absolute imports. These are the most common ways to use absolute imports; which you choose depends on personal preference:
 
-```js
-import { lstatSync, readdirSync } from "fs";
-import path from "path";
+1. `import ... from 'src/components/App.js';`
+    ```js
+    export default (config, env, helpers) => {
+        config.resolve.alias.src = env.src;
+    }
+    ```
 
-const isDirectory = (source) => lstatSync(source).isDirectory();
-const getDirectories = (source) =>
-  readdirSync(source)
-    .map((name) => path.join(source, name))
-    .filter(isDirectory);
-
-export default (config) => {
-  getDirectories("src/").map((dir) => {
-    config.resolve.alias[dir.replace("src/", "")] = path.resolve(
-      __dirname,
-      dir
-    );
-  });
-
-  config.resolve.alias.src = path.resolve(__dirname, "src");
-  return config;
-};
-
-```
-Now you can easily import any subdirectory or `src`. See [#934](https://github.com/preactjs/preact-cli/issues/934)
+2. `import ... from 'components/App.js';`
+    ```js
+    export default (config, env, helpers) => {
+        config.resolve.modules.push(env.src);
+    }
+    ```
 
 ### Use environment variables in your application
 If you'd like to reference and use environment variables in your application, you will need to use `DefinePlugin`. 
