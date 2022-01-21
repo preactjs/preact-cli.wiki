@@ -101,15 +101,26 @@ export default (config, env, helpers) => {
 It is sometimes annoying to write `../../../components/App.js` when you have a nested directory structure. This will help you to import like `components/App.js`.
 
 ```js
-import { lstatSync, readdirSync, existsSync } from 'fs';
+import { lstatSync, readdirSync } from "fs";
+import path from "path";
 
-const isDirectory = source => lstatSync(source).isDirectory();
-const getDirectories = source =>
-    readdirSync(source).map(name => path.join(source, name)).filter(isDirectory);
+const isDirectory = (source) => lstatSync(source).isDirectory();
+const getDirectories = (source) =>
+  readdirSync(source)
+    .map((name) => path.join(source, name))
+    .filter(isDirectory);
 
-getDirectories('src/').map((dir) => {
-    config.resolve.alias[dir.replace('src/', '')] = path.resolve(__dirname, dir);
-});
+export default (config) => {
+  getDirectories("src/").map((dir) => {
+    config.resolve.alias[dir.replace("src/", "")] = path.resolve(
+      __dirname,
+      dir
+    );
+  });
+
+  config.resolve.alias.src = path.resolve(__dirname, "src");
+  return config;
+};
 
 ```
 Now you can easily import any subdirectory or `src`. See [#934](https://github.com/preactjs/preact-cli/issues/934)
