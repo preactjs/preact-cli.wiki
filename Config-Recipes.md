@@ -119,14 +119,9 @@ If you'd like to reference and use environment variables in your application, yo
 
 
 ```js
-import { DefinePlugin } from 'webpack';
-
 export default (config, env, helpers) => {
-    config.plugins.push(
-        new DefinePlugin({
-            'process.env.MY_VARIABLE': JSON.stringify('my-value'),
-        }),
-    );
+    const { plugin } = helpers.getPluginsByName(config, 'DefinePlugin')[0];
+    plugin.definitions['process.env.MY_VARIABLE'] = JSON.stringify('my-value');
 }
 ```
 
