@@ -97,6 +97,8 @@ export default (config, env, helpers) => {
 }
 ```
 
+See also https://github.com/preactjs/preact-cli/issues/436#issuecomment-650964073.
+
 ### Absolute Imports
 It can sometimes be undesirable to use relative imports when you have a deeply nested directory structure, e.g., `import ... from '../../../components/App.js';`. To make this easier, you may want to use absolute imports. These are the most common ways to use absolute imports; which you choose depends on personal preference:
 
