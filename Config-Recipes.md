@@ -7,6 +7,11 @@ See [Webpack Config Helpers](https://github.com/preactjs/preact-cli/wiki/Webpack
 To customize babel config `babel-loader` options have to be changed.
 
 ```js
+/**
+ * @param {import('preact-cli').Config} config - Original webpack config
+ * @param {import('preact-cli').Env} env - Current environment info
+ * @param {import('preact-cli').Helpers} helpers - Object with useful helpers for working with the webpack config
+ */
 export default (config, env, helpers) => {
   let { rule } = helpers.getLoadersByName(config, 'babel-loader')[0];
   let babelConfig = rule.options;
@@ -21,6 +26,11 @@ export default (config, env, helpers) => {
 ### Disabling source maps (using plugin helpers)
 
 ```js
+/**
+ * @param {import('preact-cli').Config} config - Original webpack config
+ * @param {import('preact-cli').Env} env - Current environment info
+ * @param {import('preact-cli').Helpers} helpers - Object with useful helpers for working with the webpack config
+ */
 export default (config, env, helpers) => {
   if (env.isProd) {
     config.devtool = false;
@@ -31,17 +41,22 @@ export default (config, env, helpers) => {
 ### Conditional changes based on env
 
 ```js
+/**
+ * @param {import('preact-cli').Config} config - Original webpack config
+ * @param {import('preact-cli').Env} env - Current environment info
+ * @param {import('preact-cli').Helpers} helpers - Object with useful helpers for working with the webpack config
+ */
 export default (config, env, helpers) => {
-  if (env.ssr) {
-    // ...do sth for prerender...
+  if (env.isServer) {
+    // ...do something for prerender...
   } else {
-    // ...do sth for regular bundles...
+    // ...do something for regular bundles...
   }
 
-  if (env.production) {
-    // ...do sth for production...
+  if (env.isProd) {
+    // ...do something for production...
   } else {
-    // ...do sth for watch mode...
+    // ...do something for watch mode...
   }
 }
 ```
@@ -49,6 +64,11 @@ export default (config, env, helpers) => {
 ### Setting proxy for dev server (using config directly)
 
 ```js
+/**
+ * @param {import('preact-cli').Config} config - Original webpack config
+ * @param {import('preact-cli').Env} env - Current environment info
+ * @param {import('preact-cli').Helpers} helpers - Object with useful helpers for working with the webpack config
+ */
 export default (config, env, helpers) => {
   // devServer doesn't exist on production builds
   if (!env.isProd) {
@@ -68,6 +88,11 @@ export default (config, env, helpers) => {
 Each wrapper for plugin, loader or rule comes with it's position in array so that it can be easily removed.
 
 ```js
+/**
+ * @param {import('preact-cli').Config} config - Original webpack config
+ * @param {import('preact-cli').Env} env - Current environment info
+ * @param {import('preact-cli').Helpers} helpers - Object with useful helpers for working with the webpack config
+ */
 export default (config, env, helpers) => {
   let { index } = helpers.getPluginsByName(config, 'some-plugin')[0]
   config.plugins.splice(index, 1)
@@ -83,14 +108,19 @@ First: `npm install copy-webpack-plugin@^6.0.0`
 
 ```js
 import CopyWebpackPlugin from 'copy-webpack-plugin';
-import path from "path";
+import { resolve } from 'path';
 
+/**
+ * @param {import('preact-cli').Config} config - Original webpack config
+ * @param {import('preact-cli').Env} env - Current environment info
+ * @param {import('preact-cli').Helpers} helpers - Object with useful helpers for working with the webpack config
+ */
 export default (config, env, helpers) => {
     config.plugins.push(
         new CopyWebpackPlugin({
             patterns: [{
                 from: '*',
-                context: path.resolve(__dirname, 'src/assets')
+                context: resolve(__dirname, 'src/assets')
             }],
         }),
     );
@@ -104,15 +134,29 @@ It can sometimes be undesirable to use relative imports when you have a deeply n
 
 1. `import ... from 'src/components/App.js';`
     ```js
+    import { join } from 'path';
+
+    /**
+     * @param {import('preact-cli').Config} config - Original webpack config
+     * @param {import('preact-cli').Env} env - Current environment info
+     * @param {import('preact-cli').Helpers} helpers - Object with useful helpers for working with the webpack config
+     */
     export default (config, env, helpers) => {
-        config.resolve.alias.src = env.src;
+        config.resolve.alias.src = join(process.cwd(), 'src');
     }
     ```
 
 2. `import ... from 'components/App.js';`
     ```js
+    import { join } from 'path';
+
+    /**
+     * @param {import('preact-cli').Config} config - Original webpack config
+     * @param {import('preact-cli').Env} env - Current environment info
+     * @param {import('preact-cli').Helpers} helpers - Object with useful helpers for working with the webpack config
+     */
     export default (config, env, helpers) => {
-        config.resolve.modules.push(env.src);
+        config.resolve.modules.push(join(process.cwd(), 'src'));
     }
     ```
 
@@ -121,6 +165,11 @@ If you'd like to reference and use environment variables in your application, yo
 
 
 ```js
+/**
+ * @param {import('preact-cli').Config} config - Original webpack config
+ * @param {import('preact-cli').Env} env - Current environment info
+ * @param {import('preact-cli').Helpers} helpers - Object with useful helpers for working with the webpack config
+ */
 export default (config, env, helpers) => {
     const { plugin } = helpers.getPluginsByName(config, 'DefinePlugin')[0];
     plugin.definitions['process.env.MY_VARIABLE'] = JSON.stringify('my-value');
